@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Descubre Chile</h1>
+  <p><a class="btn" href="{% url 'experiencias:lista' %}">Ver todas las experiencias</a></p>
+
+  <h2>Próximas experiencias (14 días)</h2>
+  <div class="grid">
+    {% for exp in proximas %}
+      <article class="card">
+        <img src="{{ exp.imagen.url }}" alt="{{ exp.nombre }}">
+        <h3><a href="{% url 'experiencias:detalle' exp.pk %}">{{ exp.nombre }}</a></h3>
+        <p>{{ exp.ubicacion }} · {{ exp.fecha|date:"d/m/Y H:i" }}</p>
+        {% include 'experiencias/_clima.html' with exp=exp %}
+      </article>
+    {% empty %}
+      <p>No hay experiencias programadas en los próximos 14 días.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

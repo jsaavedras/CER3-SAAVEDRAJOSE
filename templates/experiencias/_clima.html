@@ -1,0 +1,9 @@
+{% if exp.es_proxima %}
+  <p class="clima">
+    {% if exp.clima %}
+      <strong>{{ exp.clima.condicion }}</strong> · Mín {{ exp.clima.min }}°C · Máx {{ exp.clima.max }}°C
+    {% else %}
+      <em>Pronóstico no disponible por el momento.</em>
+    {% endif %}
+  </p>
+{% endif %}

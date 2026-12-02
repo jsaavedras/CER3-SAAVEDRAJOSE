@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Experiencias{% endblock %}
+{% block content %}
+  <h1>Experiencias</h1>
+
+  <form method="get" class="filtros">
+    <label>Buscar <input type="search" name="q" value="{{ filtros.q }}"></label>
+    <label>Categoría
+      <select name="categoria">
+        <option value="">Todas</option>
+        {% for c in categorias %}
+          <option value="{{ c.slug }}" {% if filtros.categoria == c.slug %}selected{% endif %}>{{ c.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Ubicación <input type="text" name="ubicacion" value="{{ filtros.ubicacion }}"></label>
+    <label>Fecha <input type="date" name="fecha" value="{{ filtros.fecha }}"></label>
+    <label><input type="checkbox" name="proximas" value="1" {% if filtros.proximas %}checked{% endif %}> Próximos 14 días</label>
+    <label><input type="checkbox" name="con_cupos" value="1" {% if filtros.con_cupos %}checked{% endif %}> Con cupos</label>
+    <button type="submit">Filtrar</button>
+  </form>
+
+  <div class="grid">
+    {% for exp in experiencias %}
+      <article class="card">
+        <img src="{{ exp.imagen.url }}" alt="{{ exp.nombre }}">
+        <h2><a href="{% url 'experiencias:detalle' exp.pk %}">{{ exp.nombre }}</a></h2>
+        <p>{{ exp.ubicacion }} · {{ exp.fecha|date:"d/m/Y H:i" }}</p>
+        <p>${{ exp.precio_por_persona }} por persona</p>
+        {% if exp.ya_ocurrio %}<span class="tag">Finalizada</span>
+        {% elif exp.es_proxima %}<span class="tag">Próxima</span>{% endif %}
+        {% if exp.libres > 0 %}<span class="tag ok">{{ exp.libres }} cupos</span>
+        {% else %}<span class="tag no">Agotado</span>{% endif %}
+        {% include 'experiencias/_clima.html' with exp=exp %}
+      </article>
+    {% empty %}
+      <p>No se encontraron experiencias con esos filtros.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

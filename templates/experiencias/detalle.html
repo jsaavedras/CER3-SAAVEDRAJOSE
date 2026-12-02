@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ experiencia.nombre }}{% endblock %}
+{% block content %}
+  <article class="detalle">
+    <img src="{{ experiencia.imagen.url }}" alt="{{ experiencia.nombre }}">
+    <h1>{{ experiencia.nombre }}</h1>
+    <div>{{ experiencia.descripcion|linebreaks }}</div>
+    <ul>
+      <li>Ubicación: {{ experiencia.ubicacion }} ({{ experiencia.latitud }}, {{ experiencia.longitud }})</li>
+      <li>Fecha: {{ experiencia.fecha|date:"d/m/Y H:i" }}</li>
+      <li>Duración: {{ experiencia.duracion_horas }} horas</li>
+      <li>Precio por persona: ${{ experiencia.precio_por_persona }}</li>
+      <li>Cupos disponibles: {{ experiencia.cupos_disponibles }}</li>
+      <li>Categorías: {% for c in experiencia.categorias.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>
+    </ul>
+    {% include 'experiencias/_clima.html' with exp=experiencia %}
+
+    {% if experiencia.ya_ocurrio %}
+      <p>Esta experiencia ya finalizó.</p>
+    {% elif experiencia.cupos_disponibles == 0 %}
+      <p>Sin cupos disponibles.</p>
+    {% elif user.is_authenticated %}
+      <form method="post" action="{% url 'reservas:crear' experiencia.pk %}">
+        {% csrf_token %}
+        <label>Participantes
+          <input type="number" name="participantes" min="1" max="{{ experiencia.cupos_disponibles }}" required>
+        </label>
+        <button type="submit">Reservar</button>
+      </form>
+    {% else %}
+      <p><a href="{% url 'login' %}?next={{ request.path }}">Inicia sesión</a> para reservar.</p>
+    {% endif %}
+  </article>
+{% endblock %}

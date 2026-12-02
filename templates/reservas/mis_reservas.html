@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis reservast</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+    {% block title %}Mis reservas{% endblock %}
+    {% block content %}
+      <h1>Mis reservas</h1>
+      {% if reservas %}
+        <table>
+          <thead><tr><th>Experiencia</th><th>Fecha</th><th>Participantes</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+          {% for r in reservas %}
+            <tr>
+              <td><a href="{% url 'experiencias:detalle' r.experiencia.pk %}">{{ r.experiencia.nombre }}</a></td>
+              <td>{{ r.experiencia.fecha|date:"d/m/Y H:i" }}</td>
+              <td>{{ r.participantes }}</td>
+              <td>${{ r.total }}</td>
+              <td>{{ r.get_estado_display }}</td>
+              <td>
+                {% if r.estado == 'confirmada' %}
+                  <form method="post" action="{% url 'reservas:cancelar' r.pk %}">
+                    {% csrf_token %}
+                    <button type="submit">Cancelar</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>Aún no tienes reservas.</p>
+      {% endif %}
+    {% endblock %}
+    
+</body>
+</html>

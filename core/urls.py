@@ -23,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')),   # login/logout (RF04)
     path('reservas/', include('reservas.urls')),
+    path('api/', include('api.urls')),
     path('', include('experiencias.urls')),
 ]
 

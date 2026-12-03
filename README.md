@@ -1,4 +1,4 @@
-# Aplicación para Agencia de turismo
+# Aplicación para Agencia de turismo EZturism
 
 Certamen N°3 · EIN082B Taller Lenguaje de Programación · Ingeniería en Informática · USM
 

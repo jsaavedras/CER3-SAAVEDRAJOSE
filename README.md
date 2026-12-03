@@ -19,7 +19,7 @@ Open-Meteo) y expone la oferta mediante una API REST pública con Django REST Fr
 
 ```
 cd $HOME\Desktop
-git clone https://github.com/TU_USUARIO/NOMBRE_DEL_REPO.git CER3_JoseSaavedra_Prueba
+git clone https://github.com/jsaavedras/CER3-SAAVEDRAJOSE.git CER3_JoseSaavedra_Prueba
 cd CER3_JoseSaavedra_Prueba
 python -m venv venv
 venv\Scripts\activate

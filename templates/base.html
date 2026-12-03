@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Turismo Chile{% endblock %}</title>
+  <title>{% block title %}EZturism{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="barra">
-    <a class="logo" href="{% url 'experiencias:home' %}">Turismo Chile</a>
+    <a class="logo" href="{% url 'experiencias:home' %}">EZturism</a>
     <nav aria-label="Principal">
       <a href="{% url 'experiencias:lista' %}">Experiencias</a>
       {% if user.is_authenticated %}

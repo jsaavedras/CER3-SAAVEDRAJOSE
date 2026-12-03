@@ -69,6 +69,8 @@ Sitio: http://127.0.0.1:8000/ · Administración: http://127.0.0.1:8000/admin/
 
 ## Datos de demostración
 
+Las imágenes de las experiencias están en `experiencias/demo_imagenes/` y el comando las copia a `media/`.
+
 ```bash
 python manage.py cargar_demo
 ```

@@ -15,6 +15,32 @@ Open-Meteo) y expone la oferta mediante una API REST pública con Django REST Fr
 - Python 3.12 o superior
 - Git
 
+## Resumen instalación
+
+```
+cd $HOME\Desktop
+git clone https://github.com/TU_USUARIO/NOMBRE_DEL_REPO.git CER3_JoseSaavedra_Prueba
+cd CER3_JoseSaavedra_Prueba
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+Copy-Item .env.example .env
+
+Generar key, debe ser reemplazada en .env:
+
+python -c "from django.core.management.utils import get_random_secret_key as g; print('SECRET_KEY=' + g())"
+
+comandos para manage.py:
+
+python manage.py migrate
+python manage.py cargar_demo
+python manage.py createsuperuser
+python manage.py test
+python manage.py runserver
+
+
+```
+
 ## Instalación
 
 ```bash
